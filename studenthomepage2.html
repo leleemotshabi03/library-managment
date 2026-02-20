@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LibraryMS — Borrow Books</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+  
+    :root{
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --muted: #667085;
+      --accent: #2f7bff;
+      --accent-2: #2bc48a;
+      --danger: #ff6b6b;
+      --glass: rgba(47,123,255,0.12);
+      --radius: 10px;
+      --max-width: 1100px;
+      --gap: 1rem;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background: linear-gradient(180deg,var(--bg), #eef3fb 60%);
+      color:#0f1724;
+      padding:20px 15px;
+      display:flex;
+      justify-content:center;
+      font-size:12px;
+      line-height:1.4;
+    }
+
+   
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background:transparent;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:24px;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),#66a8ff);
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:700;font-size:18px;
+      box-shadow:0 6px 18px rgba(47,123,255,0.12);
+    }
+    nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .nav-link{color:var(--muted); text-decoration:none;}
+    .nav-link.active{color:var(--accent)}
+
+    .user{
+      display:flex;gap:10px;align-items:center;
+    }
+    .avatar{
+      width:36px;height:36px;border-radius:50%;
+      background:linear-gradient(135deg,#bdbdbd,#9b9b9b);
+      display:inline-block;
+    }
+
+    .main{
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .panel{
+      background:var(--card);
+      padding:20px;
+      border-radius:var(--radius);
+      box-shadow: 0 6px 24px rgba(15,23,36,0.04);
+    }
+    .title{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .subtitle{
+        color:var(--muted);
+        font-size:13px;margin-bottom:18px;
+    }
+
+    .search-group{
+        display:flex;
+        flex-direction:column;
+        gap:12px
+    }
+    
+    .input, .select, .btn{
+      width:100%;
+      height:44px;
+      border-radius:8px;
+      border:1px solid #e6e9ef;
+      background:white;padding:0 12px;
+      font-size:14px;color:#111827;
+    }
+    .search-row{display:flex;gap:8px}
+    button{
+      background:var(--accent);
+      color:white;
+      border:none;
+      cursor:pointer;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      width: 20%;
+      height: 20%;
+      border-radius: 6%;
+    }
+
+    .books-wrap{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    
+
+    .books-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:6px;
+    }
+
+    
+    .book {
+      
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 2px rgba(0,0,0,0.1);
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 18px;
+    
+
+    }
+    .details{
+        gap: 16px;
+        border-radius: 15px;
+    }
+        .library {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 10px ;
+      max-width: 1000px;
+      margin: auto;
+    }
+ 
+    
+   
+  
+    .pagination{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-top:8px;
+    }
+    .page{
+      width:36px;height:36px;
+      border-radius:8px;
+      background:white;
+      border:1px solid #e9eef7;
+      display:inline-flex;align-items:center;
+      justify-content:center;color:var(--muted);
+      cursor:pointer;
+    }
+    .page.active{
+        background:var(--accent);
+        color:white;
+        border:none}
+    button#deleteBook{
+      display: none;
+      background-color: red;
+    }
+   button#editBook{
+    display: none;
+    color: green;
+   }
+    
+    
+
+   
+  
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">L</div>
+        <div>
+          <div style="font-weight:700">LibraryMS</div>
+          <div style="font-size:12px;color:var(--muted)">Management System</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link" href="#">Dashboard</a>
+        <a class="nav-link active" href="#">Borrow Books</a>
+        <a class="nav-link" href="#">Return Books</a>
+        <a class="nav-link" href="#">My Account</a>
+      </nav>
+
+      <div class="user">
+        <div style="text-align:right">
+          <div style="font-weight:700">John Doe</div>
+          <div style="font-size:12px;color:var(--muted)">Member</div>
+        </div>
+        <div class="avatar" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main class="main" role="main">
+      
+      <aside class="panel" aria-label="Search and quick actions">
+        <div class="title">Borrow Books</div>
+        <div class="subtitle">Search and borrow books from our library collection</div>
+
+        <div class="search-group" aria-hidden="false">
+          <label style="font-size:13px;color:var(--muted)">Search by Title or Author</label>
+          <input id="q" class="input" placeholder="Enter book title or author name..." />
+
+          <label style="font-size:13px;color:var(--muted)">Category</label>
+          <select id="category" class="select">
+            <option value="">All Categories</option>
+            <option>Fiction</option>
+            <option>Science</option>
+            <option>Technology</option>
+            <option>Business</option>
+            <option>History</option>
+          </select>
+
+          <button id="searchBtn" class="btn">Search Books</button>
+          <button id="logOut" class ="btnsignout">signout</button>
+        </div>
+        
+        <div class="quick-actions">
+          <div style="font-weight:700;margin-top:14px;margin-bottom:8px">Quick Actions</div>
+          <div class="qa-item"><div class="dot" style="background:gold"></div><div class="muted">Popular Books</div></div>
+          <div class="qa-item"><div class="dot" style="background:#2bc48a"></div><div class="muted">Recently Added</div></div>
+          <div class="qa-item"><div class="dot" style="background:#ff6b6b"></div><div class="muted">My Wishlist</div></div>
+        </div>
+      </aside>
+
+      
+      <section class="books-wrap">
+        <div class="books-header">
+          <h2 style="font-size:18px;margin:0">Available Books</h2>
+          <br>
+          <div class="books-count" id="booksCount">Showing 6 of 245 books</div>
+        </div>
+
+        <div class="book" id="booksGrid">
+          <div class="book" id="book">
+
+          </div>
+        </div>
+
+
+      
+        <div class="pagination" aria-label="Pagination">
+          <div class="page">&lt;</div>
+          <div class="page active">1</div>
+          <div class="page">2</div>
+          <div class="page">3</div>
+          <div class="page">&gt;</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="addbook.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

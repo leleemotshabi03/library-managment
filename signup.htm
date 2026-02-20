@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Login</title>
+ 
+<style>
+
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+.left-side {
+  flex: 1;
+  background: #2a63e5;
+  color: white;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.left-side .logo {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.left-side h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.left-side p {
+  font-size: 15px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.features {
+  display: flex;
+  gap: 30px;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+}
+
+.feature i {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.login-box {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f9f9f9;
+}
+
+.icon-top {
+  text-align: center;
+  font-size: 35px;
+  color: #2a63e5;
+  margin-bottom: 10px;
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.login-box p {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: #f1f1f1;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.tab.active {
+  background: #2a63e5;
+  color: white;
+  border: none;
+}
+
+
+label {
+  font-size: 14px;
+  display: block;
+  margin: 10px 0 5px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 15px;
+  background: white;
+}
+
+.input-box i {
+  margin-right: 10px;
+  color: #777;
+}
+
+.input-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.options a {
+
+    color: #2a63e5;
+  text-decoration: none;
+}
+  
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  border-radius: 20px;   
+  overflow: hidden;      
+  margin: 30px auto;     
+  width: 90%;
+  max-width: 1100px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); 
+}
+
+
+.left-side {
+  flex: 1;
+  background: #2a63e5;
+  color: white;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+.left-side .logo {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.left-side h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.left-side p {
+  font-size: 15px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.features {
+  display: flex;
+  gap: 30px;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+}
+
+.feature i {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+
+.login-box {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f9f9f9;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.icon-top {
+  text-align: center;
+  font-size: 35px;
+  color: #2a63e5;
+  margin-bottom: 10px;
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.login-box p {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #f1f1f1;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.tab.active {
+  background: #2a63e5;
+  color: white;
+}
+
+
+label {
+  font-size: 14px;
+  display: block;
+  margin: 10px 0 5px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 10px; 
+  padding: 10px;
+  margin-bottom: 15px;
+  background: white;
+}
+
+.input-box i {
+  margin-right: 10px;
+  color: #777;
+}
+
+.input-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.options a {
+  color: #2a63e5;
+  text-decoration: none;
+}
+
+
+.login-btn button {
+  width: 100%;
+  padding: 12px;
+  background: #2a63e5;
+  color: white;
+  border: none;
+  border-radius: 10px; 
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-btn:hover {
+  background: #244fc1;
+}
+
+
+.signup {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.signup a {
+  color: #2a63e5;
+  text-decoration: none;
+}
+
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 15px;
+}
+
+.footer-links a {
+  font-size: 14px;
+  text-decoration: none;
+  color: #555;
+}
+
+.footer-links a:hover {
+  color: #2a63e5;
+}
+</style>
+
+
+</head>
+<body>
+    <div class="container">
+
+    
+    <div class="left-side">
+      <div class="logo">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <h2>Library Management System</h2>
+      <p>Access your digital library with ease.<br>
+         Manage books, track borrowing, and explore knowledge.</p>
+
+      <div class="features">
+        <div class="feature">
+          <i class="fas fa-user"></i>
+          <span>User Portal</span>
+        </div>
+        <div class="feature">
+          <i class="fas fa-user-shield"></i>
+          <span>Librarian Access</span>
+        </div>
+        <div class="feature">
+          <i class="fas fa-book"></i>
+          <span>Book Catalog</span>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="login-box">
+      <div class="icon-top">
+        <i class="fas fa-book"></i>
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your library account</p>
+
+      
+      <div class="tabs">
+        <button class="tab active"><i class="fas fa-user"></i> User</button>
+        <button class="tab"><i class="fas fa-user-shield"></i> Librarian</button>
+      </div>
+
+    
+      
+        <label>Email Address</label>
+        <div class="input-box">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <label>Password</label>
+        <div class="input-box">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" placeholder="Enter your password" required>
+          <i class="fas fa-eye"></i>
+        </div>
+
+        <div class="options">
+          <label><input type="checkbox" checked> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+<div class="login-btn">
+          <button type="button" id="signup">Sign up here</button>
+        </div>
+        <legend>already have a account <a href="./login.html">log in</a></legend>
+          
+      
+
+      
+      <div class="footer-links">
+        <a href="#">Help</a>
+        <a href="#">Contact</a>
+        <a href="#">About</a>
+      </div>
+    </div>
+  </div>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

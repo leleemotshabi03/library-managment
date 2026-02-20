@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Library Management Dashboard</title>
+  
+<style>
+  :root{
+  --bg: #f6f7f9;
+  --card: #fff;
+  --muted: #6b7280;
+  --accent: #2b6cb0;
+  --text: #111827;
+  --sidebar: #f2f4f7;
+}
+
+*{box-sizing:border-box}
+html,body{
+    height:100%;
+    margin:0;
+    font-family: Inter,
+     ui-sans-serif,
+ system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+a{
+    color:inherit;
+    text-decoration:non;
+}
+
+.app{display:flex;min-height:100vh;background:var(--bg)}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;
+  background:var(--sidebar);
+  padding:20px 16px;
+  border-right:1px solid rgba(15,23,42,0.04);
+  display:flex;flex-direction:column;
+}
+.brand{display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:14px
+}
+.book-icon{
+    width:28px;
+    height:28px;
+    fill:#334155}
+.brand-text{
+    font-size:16px
+}
+
+/* nav items */
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-top:8px
+}
+
+.nav-item{
+  padding:8px 10px;
+  border-radius:8px;
+  color:#374151;
+  font-size:14px;
+  display:flex;justify-content:space-between;
+  align-items:center;
+}
+
+.nav-item:hover{
+    background:rgba(0,0,0,0.03)
+}
+
+.nav-item.active{
+    background:#e6f0ff;
+    color:var(--accent);
+    font-weight:600
+}
+
+.nav-item small{
+    opacity:0.7;
+    font-size:12px
+}
+
+/* MAIN layout */
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 24px;
+    background:transparent;
+    border-bottom:1px solid rgba(15,23,42,0.03)
+}
+
+.site-title{
+    font-weight:600;
+    color:#334155
+}
+
+.top-actions{
+    display:flex;
+    gap:12px;align-items:center
+}
+
+.top-actions .link{
+    color:var(--muted);
+    font-size:14px
+}
+
+.top-actions .profile{
+    font-weight:600;
+    color:var(--accent)
+}
+
+/* CONTENT */
+.content{
+    padding:28px 32px;
+    max-width:1200px;
+    width:100%
+}
+
+.page-heading h1
+{margin:0;
+    font-size:26px;
+    color:var(--text)
+}
+
+.muted{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:6px
+}
+
+/* stats */
+.stats{
+    display:flex;
+    gap:22px;
+    margin-top:22px;
+    margin-bottom:22px
+}
+
+.stat{
+    background:var(--card);
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 0 0 1px rgba(15,23,42,0.02);
+    flex:1;min-width:120px
+}
+
+.stat-title{
+    font-size:13px;
+    color:var(--muted)
+}
+.stat-value{
+    font-size:20px;
+    color:var(--text);
+    font-weight:700;
+    margin-top:6px
+}
+
+/* two column area */
+.two-column{
+    display:grid;grid-template-columns:1fr 320px;
+    gap:24px;
+    align-items:start
+    
+}
+
+.right-col{
+    display:flex;
+    flex-direction:column;
+    gap:14px
+}
+
+/* tables */
+.section-title{
+    margin-top:8px
+}
+.sub-title{
+    margin:18px 0 8px 0 ;
+    color:var(--text)
+}
+ .book {
+      
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 2px rgba(0,0,0,0.1);
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 18px;
+      background-color: blue;
+ }
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border-radius:8px;overflow:hidden;
+    box-shadow:0 0 0 1px rgba(15,23,42,0.02)
+}
+.table thead tr{
+    background:#fbfbfd
+}
+
+.table th,.table td{
+    padding:12px 14px;
+    font-size:14px;
+    border-bottom:1px solid rgba(15,23,42,0.04);
+    color:#374151;
+    text-align:left
+}
+.table tbody tr:last-child td{
+    border-bottom:0
+}
+
+.table th.right,.table td.right{
+    text-align:right
+}
+
+/* placeholder cards on right side */
+.placeholder-card{background:var(--card);
+    padding:16px;
+    border-radius:8px;
+    box-shadow:0 0 0 1px rgba(15,23,42,0.02)
+}
+
+.placeholder-card h4{
+    margin:0 0 8px 0;
+}
+
+.placeholder-card ul{
+    margin:0;
+    padding-left:18px;
+    color:var(--muted)
+}
+div#booksGrid {
+ background-color: rgb(38, 126, 209);
+ display: flex;
+ justify-content: space-between;
+
+}
+
+button#borrowBook {
+  display: none;
+ 
+
+}
+button#returnBook{
+  display: none;
+}
+
+ 
+/* responsive */
+@media (max-width:920px){
+  .sidebar{display:none}
+  .two-column{grid-template-columns:1fr;gap:16px}
+  .content{padding:16px}
+  .stats{flex-direction:column}
+}
+</style>
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="book-icon" viewBox="0 0 24 24" aria-hidden><path d="M3 6a2 2 0 0 1 2-2h12v14H5a2 2 0 0 1-2-2V6z" fill="currentColor"/></svg>
+        <span class="brand-text">Library</span>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item active" href="#"><span class="dot">•</span> Catalog <small>2</small></a>
+        <a class="nav-item" href="#">History</a>
+        <a class="nav-item" href="#">Borrowing</a>
+        <a class="nav-item" href="addbookforlibrarian.html">Add book</a>
+        <a class="nav-item" href="#">Settings <small>Users 5</small></a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="site-title">Library Management System</div>
+        <div class="top-actions">
+          <a href="#" class="link">Home</a>
+          <a href="#" class="link">Books</a>
+          <a href="#" class="link">About</a>
+          <a href="#" class="profile">Profile • Sign Out</a>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content">
+        <div class="page-heading">
+          <h1>Dashboard</h1>
+          <p class="muted">Welcome back, Admin!</p>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-title">Total Books</div>
+            <div class="stat-value" id="total"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-title">Active Users</div>
+            <div class="stat-value">2</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title">Books Borrowed</div>
+            <div class="stat-value">0</div>
+          </div>
+        </div>
+
+        <!-- Quick actions + lists -->
+        <div class="two-column">
+          <div class="left-col">
+            <h2 class="section-title">Quick Actions</h2>
+
+            <h3 class="sub-title">Currently Borrowed</h3>
+            <table class="table">
+              <thead>
+                <tr><th>Title</th><th>Author</th><th class="right">Due Date</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>The Secret Garden</td>
+                  <td>Frances Hodgson Burnett</td>
+                  <td class="right">July 15, 2024</td>
+                </tr>
+                <tr>
+                  <td>Pride and Prejudice</td>
+                  <td>Jane Austen</td>
+                  <td class="right">July 20, 2024</td>
+                  
+                </tr>
+                <tr>
+                  <td>To Kill a Mockingbird</td>
+                  <td>Harper Lee</td>
+                  <td class="right">July 25, 2024</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="sub-title">Borrowing History</h3>
+            <table class="table">
+              <thead>
+                <tr><th>Title</th><th>Author</th><th class="right">Borrowed Date</th><th class="right">Returned</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>The Great Gatsby</td>
+                  <td>F. Scott Fitzgerald</td>
+                  <td class="right">June 1, 2024</td>
+                  <td class="right">June 20, 2024</td>
+                </tr>
+                <tr>
+                  <td>1984</td>
+                  <td>George Orwell</td>
+                  <td class="right">May 15, 2024</td>
+                  <td class="right">June 5, 2024</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="right-col">
+            <!-- empty card-like area like in your photo -->
+            <div class="placeholder-card">
+              <h4>Quick Links</h4>
+              <ul>
+                <li>Manage Books</li>
+                <li>Manage Users</li>
+                <li>Reports</li>
+              </ul>
+            </div>
+             <button  class ="btnsignout"><a id="logOut">signout</a></button>
+            <div class="placeholder-card">
+              <h4>Notifications</h4>
+              <p class="muted">No new notifications</p>
+            </div>
+          </aside>
+       <div class="stock">
+         <p class="dash">Available stock</p>
+         <div class="star" id="booksGrid"></div>
+       </div> 
+        </div>
+
+      </section>
+    </main>
+  </div>
+  <script type="module" src="addbook.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

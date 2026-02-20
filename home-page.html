@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LibraryMS Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #333;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1976d2;
+  color: #fff;
+  padding: 10px 30px;
+}
+.navbar .logo {
+  font-weight: bold;
+  font-size: 18px;
+}
+.navbar nav a {
+  margin: 0 15px;
+  color: #fff;
+  text-decoration: none;
+}
+.navbar .profile {
+  font-size: 20px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(to right, #1976d2, #2196f3);
+  color: white;
+}
+.welcome h1 {
+  margin: 10px 0;
+}
+.actions{
+  display: flex;
+  justify-content: center;
+}
+.actions .btn {
+  margin: 10px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.blue button{ background: #2196f3; color: white; 
+border: none;
+}
+.btn.dark button { background: #0d47a1; color: white; }
+
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 30px;
+}
+.stats .card {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  width: 150px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.quick-actions {
+  text-align: center;
+  margin: 40px 20px;
+}
+.qa-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+.qa-item {
+  width: 150px;
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  font-size: 18px;
+}
+.qa-item p { margin: 5px 0 0; }
+.blue { background:rgb(35, 146, 238); }
+.green { background:rgb(206, 201, 201); }
+.purple { background: rgb(206, 201, 201); }
+
+
+.bottom {
+  display: flex;
+  justify-content: space-around;
+  padding: 30px;
+}
+.bottom div {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 40%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.bottom ul {
+  list-style: none;
+  padding: 0;
+}
+.bottom li {
+  padding: 6px 0;
+}
+
+
+footer {
+ color: black;
+  text-align: center;
+  padding: 15px;
+  background: #d3e4f5;
+  margin-top: 20px;
+}
+</style>
+
+ 
+  <header class="navbar">
+    <div class="logo">LibraryMS</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Books</a>
+      <a href="#">Members</a>
+      <a href="#">Reports</a>
+    </nav>
+    <div class="profile">⚙</div>
+  </header>
+
+  <section class="welcome">
+    <h1>Welcome to Your Library</h1>
+    <p>Manage books, track members, and streamline your library operations with ease.</p>
+    <div class="actions">
+         <div class="btn blue">
+          <button onclick="location.href ='addbookforlibrarian.html'">+ Add New Book</button>
+        </div>
+      
+      <button class="btn dark">+ Add Member</button>
+    </div>
+  </section>
+
+  
+  <section class="stats">
+    <div class="card">
+      <h2>2,847</h2>
+      <p>Total Books</p>
+    </div>
+    <div class="card">
+      <h2>163</h2>
+      <p>Borrowed</p>
+    </div>
+    <div class="card">
+      <h2>428</h2>
+      <p>Members</p>
+    </div>
+    <div class="card">
+      <h2>7</h2>
+      <p>Overdue</p>
+    </div>
+  </section>
+
+  
+  <section class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="qa-grid">
+      <div class="qa-item blue">
+        🔍 <p>Search Books</p>
+      </div>
+      <div class="qa-item green">
+        📖 <p>Issue/Return</p>
+      </div>
+      <div class="qa-item purple">
+        👤 <p>Member Management</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="bottom">
+    <div class="transactions">
+      <h3>Recent Transactions</h3>
+      <ul>
+        <li>The Great Gatsby</li>
+        <li>To Kill a Mockingbird</li>
+        <li>1984</li>
+      </ul>
+    </div>
+    <div class="notifications">
+      <h3>Notifications</h3>
+
+      ⚠ Overdue Book Alert
+    <p>7 books are Overdue and need attention</p>
+
+    ✅ Due soon
+        <p>15 books are due within 3 days</p>
+    📢 System Update
+        <p>New features available in the latest update</p>
+    </div>
+    
+  </section>
+
+  <footer>
+    © 2025 LibraryMS. All rights reserved.
+  </footer>
+
+</body>
+</html>

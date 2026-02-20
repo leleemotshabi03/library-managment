@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library System - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+    body {
+  font-family: Arial, sans-serif;
+  background: #e6f0ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.login-container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 350px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 40px;
+  background: #2d6cdf;
+  color: white;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+}
+
+h2 {
+  margin: 15px 0 5px;
+}
+
+.subtitle {
+  color: gray;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.role-selection {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.role {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #f9f9f9;
+}
+
+.role.active {
+  border: 2px solid #2d6cdf;
+  background: #e6f0ff;
+}
+
+form {
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 15px;
+  font-size: 13px;
+}
+
+.options a {
+  color: #2d6cdf;
+  text-decoration: none;
+}
+
+.btn button {
+  width: 100%;
+  padding: 12px;
+  background: #2d6cdf;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1a4fb5;
+}
+
+.footer {
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.footer a {
+  color: #2d6cdf;
+  text-decoration: none;
+}
+</style>
+<body>
+  <div class="login-container">
+
+    <div class="logo">
+      📘
+    </div>
+    <h2>Library System</h2>
+    <p class="subtitle">Sign in to your account</p>
+
+
+    <div class="role-selection">
+      <button class="role active">User</button>
+      <button class="role">Librarian</button>
+    </div>
+
+   
+   
+      <label>Email</label>
+      <input type="email" id="emailsignin" placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input type="password" id="passwordsignin" placeholder="Enter your password" required>
+
+      <div class="options">
+        <label><input type="checkbox"> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+ <div class="btn">
+          <button type="button" id="signin">Login</button>
+        </div>
+      
+    
+
+    <p class="footer">Don’t have an account? <a href="signup.htm">signup</a></p>
+  </div>
+  <script type="module" src="auth.js"></script>
+</body>
+</html></html>

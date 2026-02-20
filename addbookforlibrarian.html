@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add New Book — Library</title>
+<style>
+/* styles.css - simple, modern styling that matches the screenshot */
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#2563eb; /* blue save button */
+  --border:#e6e8ee;
+  --radius:8px;
+  --gap:18px;
+  --max-width:980px;
+  --content-padding:34px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#fbfcff 60%);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:28px;
+}
+
+/* Page container */
+.page{
+  max-width:var(--max-width);
+  margin:0 auto;
+  position:relative;
+}
+
+
+.page-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:18px;
+}
+
+.page-title{
+  margin:0;
+  font-size:22px;
+  letter-spacing:-0.01em;
+}
+.page-sub{
+  margin:6px 0 0 0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* back link */
+.back-link{
+  display:inline-block;
+  color:var(--muted);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:6px;
+  border:1px solid transparent;
+  font-size:14px;
+}
+.back-link:hover{
+  background:#eef2ff;
+  color:#1f2937;
+}
+
+/* Card */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+  padding:var(--content-padding);
+}
+
+/* Section heading in card */
+.card-section-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.radio-dot{
+  color:#2563eb;
+  font-weight:700;
+  font-size:18px;
+}
+.section-title{
+  margin:0;
+  font-size:16px;
+  color:#111827;
+}
+
+/* Form layout */
+.book-form{
+  margin-top:8px;
+  display:block;
+}
+
+/* Grid utilities */
+.form-grid.two-cols{
+  display:flex;
+  gap:18px;
+}
+
+/* A single row */
+.form-row{
+  margin-bottom:16px;
+  flex:1;
+  min-width:0; /* allow inputs to shrink */
+}
+.label{
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+  color:var(--muted);
+}
+.required{ color:#d0342c; margin-left:4px; font-weight:600; }
+.optional{ color:var(--muted); font-size:12px; margin-left:6px; }
+
+
+.input{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#fff;
+  font-size:14px;
+  color:#0b1220;
+  outline: none;
+  transition:box-shadow .12s, border-color .12s;
+}
+.input:focus{
+  border-color: rgba(37,99,235,0.9);
+  box-shadow: 0 4px 14px rgba(37,99,235,0.08);
+}
+
+/* Full width inputs (title, description) */
+.input-full{ display:block; }
+
+/* textarea */
+textarea.input{ resize:vertical; min-height:88px; }
+
+/* select styling fallback */
+.select{
+  appearance:none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%)
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 12px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right:38px;
+}
+
+
+.form-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:8px;
+}
+.btn{
+  border-radius:8px;
+  padding:10px 14px;
+  font-weight:600;
+  font-size:14px;
+  border:1px solid transparent;
+  cursor:pointer;
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--muted);
+}
+.btn-ghost:hover{
+  background:#f3f4f6;
+}
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+  border-color:transparent;
+  box-shadow: 0 6px 16px rgba(37,99,235,0.12);
+}
+.btn-primary:active{ transform:translateY(1px); }
+
+
+.quick-tips{
+  margin-top:22px;
+  color:var(--muted);
+  max-width:420px;
+}
+.tips-title{
+  margin:0 0 8px 0;
+  font-size:13px;
+  color:#111827;
+}
+.tips-list{
+  margin:0;
+  padding-left:18px;
+  font-size:13px;
+  line-height:1.45;
+}
+
+@media (max-width: 720px){
+  .page{
+    padding:18px;
+  }
+  .form-grid.two-cols{
+    flex-direction:column;
+  }
+  .header-right{
+    align-self:flex-start;
+    margin-top:6px;
+  }
+  .form-actions{
+     justify-content:stretch; 
+    }
+}
+</style>
+
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div class="header-left">
+        <h1 class="page-title">Add New Book</h1>
+        <p class="page-sub">Fill in the basic information to add a book to your library</p>
+      </div>
+      <div class="header-right">
+        <a class="back-link" href="#" aria-label="Back to Books">← Back to Books</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-section card-section-heading">
+        <div class="radio-dot">●</div>
+        <h2 class="section-title">Book Information</h2>
+      </div>
+
+
+        <div class="form-row">
+          <label for="title" class="label">Book Title <span class="required">*</span></label>
+          <input id="title" name="title" class="input input-full" type="text" placeholder="Enter book title" required />
+        </div>
+
+        
+        <div class="form-grid two-cols">
+          <div class="form-row">
+            <label for="author" class="label">Author <span class="required">*</span></label>
+            <input id="author" name="author" class="input" type="text" placeholder="Enter author name" required />
+          </div>
+
+          <div class="form-row">
+            <label for="isbn" class="label">ISBN</label>
+            <input id="isbn" name="isbn" class="input" type="text" placeholder="Enter ISBN" />
+          </div>
+        </div>
+
+       
+        <div class="form-grid two-cols">
+          <div class="form-row">
+            <label for="category" class="label">Category</label>
+            <select id="category" name="category" class="input select">
+              <option value="">Select category</option>
+              <option>Fiction</option>
+              <option>Non-fiction</option>
+              <option>Children</option>
+              <option>Reference</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="copies" class="label">Number of Copies <span class="required">*</span></label>
+            <input id="copies" name="copies" class="input" type="number" value="1" />
+          </div>
+        </div>
+
+        
+        <div class="form-row">
+          <label for="desc" class="label">Description <span class="optional">(Optional)</span></label>
+          <textarea id="desc" name="description" rows="4"
+           class="input input-full" placeholder="Enter description of the book."></textarea>
+        </div>
+
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="addbtn">Save Book</button>
+          
+        </div>
+       <div class="display">
+        <p id="demo"></p>
+       </div>
+      
+    </section>
+
+    
+    <aside class="quick-tips">
+      <h3 class="tips-title">Quick Tips</h3>
+      <ul class="tips-list">
+        <li>Only title, author, and number of copies are required</li>
+        <li>ISBN helps with book identification and cataloguing</li>
+        <li>You can assign each copy a barcode label</li>
+      </ul>
+    </aside>
+  </main>
+  <script type="module" src="addbook.js" defer></script>
+</body>
+</html>

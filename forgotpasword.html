@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="styless.css" />
+</head>
+
+<body>
+  <main class="centered">
+    <section class="card" aria-labelledby="forgot-title">
+      <h1 id="forgot-title" class="title">Forgot your password?</h1>
+      <p class="lead">Enter the email address associated with your account and we'll send a link to reset your password.</p>
+
+      <form id="forgotForm" class="form" novalidate>
+        <label for="email" class="label">Email address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          class="input"
+          placeholder="you@example.com"
+          required
+          autocomplete="email"
+          aria-describedby="emailHelp"
+        />
+        <div id="emailHelp" class="hint">We will never share your email.</div>
+
+        <button type="submit" class="btn">Send reset link</button>
+      </form>
+
+      <p class="alt">
+        Remembered? <a href="login.html" class="link">Back to sign in</a>
+      </p>
+
+      <div id="success" class="success" role="status" aria-live="polite" hidden>
+        ✅ <strong>Check your email</strong> — if an account exists for that address, you'll receive a reset link shortly.
+      </div>
+    </section>
+  </main>
+
+ 
+  <script>
+    document.getElementById('forgotForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('email');
+      if (!emailInput.checkValidity()) {
+        emailInput.reportValidity();
+        return;
+      }
+
+      document.getElementById('success').hidden = false;
+      emailInput.value = '';
+   
+    });
+  </script>
+</body>
+</html>
